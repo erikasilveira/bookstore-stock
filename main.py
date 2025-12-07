@@ -250,7 +250,7 @@ def abrir_gui():
     carregar_livros_teste(estoque)
     janela = tk.Tk()
     janela.title("Sistema de Estoque de Livros")
-    janela.geometry("350x300")
+    janela.geometry("500x400")
 
     tk.Label(janela, text="Sistema de Estoque", font=("Arial", 16)).pack(pady=10)
 
@@ -370,6 +370,45 @@ def abrir_gui():
         tk.Button(popup, text="Atualizar", command=executar_atualizacao).pack(pady=10)
 
     tk.Button(janela, text="Atualizar livro", command=atualizar_livro).pack(pady=5)
+
+    # Botão: Registrar Venda
+    def registrar_venda():
+        def confirmar():
+            try:
+                isbn = isbn_entry.get().strip()
+                qtd = int(qtd_entry.get().strip())
+
+                estoque.vender(isbn, qtd)
+                messagebox.showinfo("OK", "Venda registrada!")
+                popup.destroy()
+            except Exception as e:
+                messagebox.showerror("Erro", str(e))
+
+        popup = tk.Toplevel(janela)
+        popup.title("Registrar Venda")
+
+        tk.Label(popup, text="ISBN").pack()
+        isbn_entry = tk.Entry(popup)
+        isbn_entry.pack()
+
+        tk.Label(popup, text="Quantidade").pack()
+        qtd_entry = tk.Entry(popup)
+        qtd_entry.pack()
+
+        tk.Button(popup, text="Confirmar", command=confirmar).pack(pady=10)
+
+    tk.Button(janela, text="Registrar venda", command=registrar_venda).pack(pady=5)
+    
+    # Botão: Relatório de Mais Vendidos
+    def mais_vendidos():
+        livros = estoque.relatorio_mais_vendidos()
+        if not livros:
+            messagebox.showinfo("Relatório", "Nenhum livro cadastrado.")
+        else:
+            texto = "\n".join([f"{l.titulo} — {l.vendas} vendas" for l in livros])
+            messagebox.showinfo("Mais Vendidos", texto)
+
+    tk.Button(janela, text="Mais vendidos", command=mais_vendidos).pack(pady=5)
 
     # Sair
     tk.Button(janela, text="Sair", command=janela.destroy).pack(pady=20)
