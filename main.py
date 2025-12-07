@@ -311,6 +311,65 @@ def abrir_gui():
         tk.Button(popup, text="Buscar", command=fazer_busca).pack(pady=10)
 
     tk.Button(janela, text="Buscar livro", command=buscar).pack(pady=5)
+    
+    # Botão: Remover livro
+    def remover_livro():
+        def executar_remocao():
+            try:
+                isbn = isbn_entry.get()
+                estoque.remover(isbn)
+                messagebox.showinfo("OK", "Livro removido!")
+                popup.destroy()
+            except Exception as e:
+                messagebox.showerror("Erro", str(e))
+
+        popup = tk.Toplevel(janela)
+        popup.title("Remover Livro")
+
+        tk.Label(popup, text="ISBN do livro").pack()
+        isbn_entry = tk.Entry(popup); isbn_entry.pack()
+
+        tk.Button(popup, text="Remover", command=executar_remocao).pack(pady=10)
+
+    tk.Button(janela, text="Remover livro", command=remover_livro).pack(pady=5)
+    
+    # Botão: Atualizar livro
+    def atualizar_livro():
+        def executar_atualizacao():
+            try:
+                isbn = isbn_entry.get()
+                campo = campo_entry.get()
+                novo = valor_entry.get()
+
+                if campo in ["ano", "quantidade"]:
+                    novo_convertido = int(novo)
+                elif campo == "preco":
+                    novo_convertido = float(novo)
+                else:
+                    novo_convertido = novo
+
+                estoque.atualizar(isbn, **{campo: novo_convertido})
+                messagebox.showinfo("OK", "Livro atualizado!")
+                popup.destroy()
+
+            except Exception as e:
+                messagebox.showerror("Erro", str(e))
+
+        popup = tk.Toplevel(janela)
+        popup.title("Atualizar Livro")
+
+        tk.Label(popup, text="ISBN").pack()
+        isbn_entry = tk.Entry(popup); isbn_entry.pack()
+
+        tk.Label(popup, text="Campo (titulo, autor, ano, quantidade, preco)").pack()
+        campo_entry = tk.Entry(popup); campo_entry.pack()
+
+        tk.Label(popup, text="Novo valor").pack()
+        valor_entry = tk.Entry(popup); valor_entry.pack()
+
+        tk.Button(popup, text="Atualizar", command=executar_atualizacao).pack(pady=10)
+
+    tk.Button(janela, text="Atualizar livro", command=atualizar_livro).pack(pady=5)
 
     # Sair
     tk.Button(janela, text="Sair", command=janela.destroy).pack(pady=20)
