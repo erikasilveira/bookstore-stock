@@ -222,6 +222,81 @@ def main():
         else:
             print("Opção inválida!")
 
+import tkinter as tk
+from tkinter import messagebox
+
+def abrir_gui():
+    estoque = Estoque()
+
+    janela = tk.Tk()
+    janela.title("Sistema de Estoque de Livros")
+    janela.geometry("350x300")
+
+    tk.Label(janela, text="Sistema de Estoque", font=("Arial", 16)).pack(pady=10)
+
+    # Botão: Listar livros
+    def listar_livros():
+        livros = estoque.listar()
+        if not livros:
+            messagebox.showinfo("Lista", "Nenhum livro cadastrado.")
+        else:
+            texto = "\n".join([str(l) for l in livros])
+            messagebox.showinfo("Livros", texto)
+
+    tk.Button(janela, text="Listar livros", command=listar_livros).pack(pady=5)
+
+    # Botão: Inserir livro
+    def inserir_livro():
+        def salvar():
+            try:
+                estoque.inserir(Livro(
+                    isbn_entry.get(),
+                    titulo_entry.get(),
+                    autor_entry.get(),
+                    int(ano_entry.get()),
+                    int(qtd_entry.get()),
+                    float(preco_entry.get())
+                ))
+                messagebox.showinfo("OK", "Livro inserido!")
+                popup.destroy()
+            except Exception as e:
+                messagebox.showerror("Erro", str(e))
+
+        popup = tk.Toplevel(janela)
+        popup.title("Inserir livro")
+
+        tk.Label(popup, text="ISBN").pack(); isbn_entry = tk.Entry(popup); isbn_entry.pack()
+        tk.Label(popup, text="Título").pack(); titulo_entry = tk.Entry(popup); titulo_entry.pack()
+        tk.Label(popup, text="Autor").pack(); autor_entry = tk.Entry(popup); autor_entry.pack()
+        tk.Label(popup, text="Ano").pack(); ano_entry = tk.Entry(popup); ano_entry.pack()
+        tk.Label(popup, text="Quantidade").pack(); qtd_entry = tk.Entry(popup); qtd_entry.pack()
+        tk.Label(popup, text="Preço").pack(); preco_entry = tk.Entry(popup); preco_entry.pack()
+
+        tk.Button(popup, text="Salvar", command=salvar).pack(pady=10)
+
+    tk.Button(janela, text="Inserir livro", command=inserir_livro).pack(pady=5)
+
+    # Botão: Buscar livro
+    def buscar():
+        def fazer_busca():
+            isbn = isbn_entry.get()
+            livro = estoque.buscar(isbn)
+            messagebox.showinfo("Resultado", str(livro) if livro else "Não encontrado")
+            popup.destroy()
+
+        popup = tk.Toplevel(janela)
+        popup.title("Buscar por ISBN")
+        tk.Label(popup, text="ISBN").pack()
+        isbn_entry = tk.Entry(popup); isbn_entry.pack()
+        tk.Button(popup, text="Buscar", command=fazer_busca).pack(pady=10)
+
+    tk.Button(janela, text="Buscar livro", command=buscar).pack(pady=5)
+
+    # Sair
+    tk.Button(janela, text="Sair", command=janela.destroy).pack(pady=20)
+
+    janela.mainloop()
+
 if __name__ == "__main__":
-    main()
+    abrir_gui()
     
