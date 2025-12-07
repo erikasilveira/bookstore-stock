@@ -225,9 +225,29 @@ def main():
 import tkinter as tk
 from tkinter import messagebox
 
+#lista de livros p teste
+def carregar_livros_teste(estoque):
+    livros_teste = [
+        Livro("9788535914846", "1984", "George Orwell", 1949, 15, 32.50),
+        Livro("9788595084753", "O Hobbit", "J. R. R. Tolkien", 1937, 20, 45.00),
+        Livro("9788576573135", "Duna", "Frank Herbert", 1965, 8, 39.00),
+        Livro("9786584442036", "Orgulho e Preconceito", "Jane Austen", 1813, 11, 22.00),
+        Livro("9788532530803", "Moby Dick", "Herman Melville", 1851, 5, 27.00),
+        Livro("9788522005236", "O Pequeno Príncipe", "Antoine de Saint-Exupéry", 1943, 30, 19.90),
+        Livro("9780140449112", "Ilíada", "Homero", -750, 10, 29.90),
+        Livro("9780140449082", "Odisseia", "Homero", -725, 10, 29.90),
+        Livro("9780143131847", "Frankenstein", "Mary Shelley", 1818, 12, 24.90),
+        Livro("9780141439846", "Drácula", "Bram Stoker", 1897, 8, 34.90),
+        Livro("9788573266467", "Crime e Castigo", "Fiódor Dostoiévski", 1866, 14, 39.90),
+        Livro("9788535921196", "Ensaio Sobre a Cegueira", "José Saramago", 1995, 16, 42.00),
+    ]
+
+    for livro in livros_teste:
+        estoque.inserir(livro)
+
 def abrir_gui():
     estoque = Estoque()
-
+    carregar_livros_teste(estoque)
     janela = tk.Tk()
     janela.title("Sistema de Estoque de Livros")
     janela.geometry("350x300")
